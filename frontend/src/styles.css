@@ -1,0 +1,36 @@
+:root { --bg:#0b0b0e; --panel:#141419; --border:#2a2a33; --txt:#eaeaf0; --muted:#aab; --chip:#1f6feb; }
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin:0; background:var(--bg); color:var(--txt); font-family: ui-sans-serif, system-ui, -apple-system; }
+
+.layout { display:grid; grid-template-columns: 260px 1fr; height:100vh; }
+.sidebar { border-right:1px solid var(--border); padding:16px; background:#0f0f14; overflow:auto; }
+.sidebar h3 { margin:0 0 12px; }
+.section { margin-bottom:18px; }
+.section-title { font-size:13px; opacity:.8; margin-bottom:8px; }
+.quicklist { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+.quicklist button { width:100%; text-align:left; border:1px solid var(--border); background:#101018; color:var(--txt); padding:8px; border-radius:8px; }
+.secondary { width:100%; padding:8px; border:1px solid var(--border); background:transparent; color:var(--txt); border-radius:8px; }
+.muted { font-size:12px; color:var(--muted); margin-top:8px; }
+
+.main { display:flex; flex-direction:column; height:100vh; }
+.toolbar { display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-bottom:1px solid var(--border); background:var(--panel); }
+.status { font-size:12px; color:var(--muted); }
+.columns { display:grid; grid-template-columns: 1.2fr .8fr; gap:12px; padding:12px; height:calc(100vh - 50px); }
+.pdf.hidden { display:none; }
+
+.chat { display:flex; flex-direction:column; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--panel); }
+.chat-window { flex:1; overflow:auto; padding:12px; display:flex; flex-direction:column; gap:10px; }
+.bubble { border:1px solid var(--border); padding:10px 12px; border-radius:10px; background:#111116; }
+.bubble.user { align-self:flex-end; background:#0f172a; }
+.bubble.assistant { align-self:flex-start; background:#10151e; }
+.bubble-role { font-size:12px; opacity:.7; margin-bottom:4px; }
+.bubble-content { font-size:14px; line-height:1.5; }
+.chip { background:var(--chip); border:none; color:white; border-radius:12px; padding:2px 8px; margin:0 4px; cursor:pointer; }
+
+.chat-input { border-top:1px solid var(--border); padding:10px; display:grid; grid-template-columns: 1fr 120px; gap:8px; }
+.chat-input textarea { width:100%; resize:vertical; padding:10px; border-radius:8px; border:1px solid var(--border); background:#0f0f15; color:var(--txt); }
+.chat-input button { border:none; border-radius:8px; background:#2563eb; color:white; }
+
+.pdf-panel { height:100%; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:#000; }
+.pdf-panel iframe { width:100%; height:100%; border:0; }
